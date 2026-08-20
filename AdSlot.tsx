@@ -1,0 +1,1 @@
+export default function AdSlot(){const id=process.env.NEXT_PUBLIC_ADSENSE_CLIENT; if(!id)return null; return <div style={{minHeight:90,margin:'25px 0',textAlign:'center'}}><span className="muted">Advertisement</span></div>}
