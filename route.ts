@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server'; import {db} from '@/lib/db';
+export async function POST(req:Request){try{const {name,email,message}=await req.json();if(!name||!email||!message||String(message).length>5000)return NextResponse.json({error:'Invalid input'},{status:400});await db.contactMessage.create({data:{name:String(name).trim(),email:String(email).trim(),message:String(message).trim()}});return NextResponse.json({ok:true})}catch{return NextResponse.json({error:'Server error'},{status:500})}}
